@@ -1,4 +1,4 @@
-## Technical Documentation: Invex
+## Technical Documentation - Invex
 
 **Invex** is a high-performance web application developed for managing, simulating and comparing financial investments. Built with **Nuxt 3**, **Vue 3**, **TypeScript** and **SCSS**, the platform offers a reactive and intuitive interface for graphical portfolio analysis, compound interest simulation and equity projections.
 
