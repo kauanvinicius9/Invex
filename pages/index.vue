@@ -7,21 +7,13 @@ import "./index.scss";
         <section class="home__hero">
             <div class="home__content">
                 <span class="home__tag">Invex - Simule seus Investimentos</span>
-
-                <h1>
-                    Planeje de forma <span>simples</span>
-                </h1>
-
+                <h1>Planeje de forma <span>simples</span></h1>
                 <p>
                     Crie uma simulação, veja a evolução do seu patrimônio e 
                     acompanhe os resultados através de um dashboard
                 </p>
-
-                <NuxtLink to="/simulator" class="home__button">
-                    Iniciar simulação
-                </NuxtLink>
+                <NuxtLink to="/simulator" class="home__button">Iniciar simulação</NuxtLink>
             </div>
-
             <div class="home__card">
                 <p>Exemplo de investimento</p>
 
@@ -31,7 +23,6 @@ import "./index.scss";
                     <strong>Rentabilidade anual</strong>
                     <span>10%</span>
                 </div>
-
                 <div class="home__info">
                     <strong>Período</strong>
                     <span>05 anos</span>
@@ -44,8 +35,4 @@ import "./index.scss";
             </div>
         </section>
     </main>
-
-    <footer>
-      <Footer/>
-    </footer>
 </template>

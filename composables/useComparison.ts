@@ -43,10 +43,11 @@ export function useComparison() {
     // Adicionar cenário
     const addScenario = (scenario?: Partial<ScenarioInput>) => {
         const nextId = String(Date.now());
-        const newScenario: ScenarioInput = { id: nextId, name: scenario?.name || `Cenário ${scenarios.value.length + 1}`, initialValue: 
-                                                                                scenario?.initialValue ?? 1000, monthlyValue: scenario?.monthlyValue ?? 200, anualProfitability: 
-                                                                                scenario?.anualProfitability ?? 10, years: scenario?.years ?? 5, interestType: scenario?.interestType || "compound" };
-
+        const newScenario: ScenarioInput = { 
+            id: nextId, name: scenario?.name || `Cenário ${scenarios.value.length + 1}`, initialValue: 
+            scenario?.initialValue ?? 1000, monthlyValue: scenario?.monthlyValue ?? 200, anualProfitability: 
+            scenario?.anualProfitability ?? 10, years: scenario?.years ?? 5, interestType: scenario?.interestType || "compound" 
+        };
         scenarios.value.push(newScenario);
     };
 

@@ -10,20 +10,18 @@
 .simulator {
   min-height: 100vh;
   padding: 40px;
-  background: #f5f7fb;
-  color: #1e293b; 
+  background: #ffffff;
+  color: #080808; 
   overflow-x: hidden;
 
   &__table-section {
     margin-top: 20px;
-    max-width: 1000px;
     margin-left: auto;
     margin-right: auto;
     min-width: 0;
   }
 
   &__header {
-    max-width: 1000px;
     margin: 0 auto 32px;
     display: flex;
     align-items: flex-end;
@@ -34,7 +32,7 @@
   &__tag {
     display: inline-block;
     margin-bottom: 16px;
-    color: #9b9b9b;
+    color: #8c8c8c;
   }
 
   h1 {
@@ -44,7 +42,7 @@
 
   &__header p {
     margin: 0;
-    color: #64748b;
+    color: #8c8c8c;
   }
 
   &__buttons {
@@ -55,11 +53,9 @@
   &__back {
     display: flex;
     padding: 14px 19px;
-    border-radius: 8px;
     background: #099e09;
     color: white;
     text-decoration: none;
-    transition: 0.2s;
     white-space: nowrap;
 
     &:hover {
@@ -70,12 +66,10 @@
   &__dashboard {
     display: flex;
     padding: 12px 18px;
-    border-radius: 8px;
-    background: #f5f7fb;
+    background: #ffffff;
     border: 2px solid #099e09;
     color: #099e09;
     text-decoration: none;
-    transition: 0.2s;
     white-space: nowrap;
 
     &:hover {
@@ -86,7 +80,6 @@
   }
 
   &__content {
-    max-width: 1000px;
     margin: 0 auto;
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -100,7 +93,6 @@
   padding: 28px;
   background: #fff;
   border: 1px solid #e2e8f0;
-  border-radius: 14px;
   overflow: hidden;
 
   &__header {
@@ -113,7 +105,7 @@
 
     p {
       margin: 0;
-      color: #64748b;
+      color: #8c8c8c;
       font-size: 14px;
     }
   }
@@ -136,7 +128,7 @@
 
     label {
       font-size: 14px;
-      color: #334155;
+      color: #000000;
     }
   }
 }
@@ -146,7 +138,6 @@
   display: flex;
   align-items: center;
   border: 1px solid #cbd5e1;
-  border-radius: 9px;
   background: #fff;
   overflow: hidden;
 
@@ -156,7 +147,7 @@
 
   span {
     padding: 0 14px;
-    color: #64748b;
+    color: #8c8c8c;
     font-size: 14px;
   }
 
@@ -167,7 +158,7 @@
     border: 0;
     outline: none;
     font-size: 16px;
-    color: #1e293b;
+    color: #000000;
   }
 }
 
@@ -178,9 +169,8 @@
 
   &__main {
     padding: 24px;
-    border-radius: 10px;
     background: #fff;
-    border: 2px solid #099e09;
+    border: 2px solid #e2e8f0;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -188,12 +178,12 @@
 
     span {
       font-size: 14px;
-      color: #64748b;
+      color: #8c8c8c;
     }
 
     strong {
       font-size: clamp(20px, 2.5vw, 30px);
-      color: #000;
+      color: #000000;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis; 
@@ -221,11 +211,10 @@
 
       strong {
         text-align: right;
-        color: #1e293b;
+        color: #000000;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
-        max-width: 60%; 
       }
     }
   }
@@ -240,7 +229,7 @@
     display: flex;
     gap: 8px;
     font-size: 13px;
-    color: #334155;
+    color: #8c8c8c;
     cursor: pointer;
 
     input[type="radio"] {
@@ -297,11 +286,6 @@
         align-items: flex-start;
         flex-direction: column;
         gap: 4px;
-
-        strong {
-          text-align: left;
-          max-width: 100%;
-        }
       }
     }
   }

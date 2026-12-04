@@ -2,9 +2,7 @@
 
 **Invex** is a high-performance web application developed for managing, simulating and comparing financial investments. Built with **Nuxt 3**, **Vue 3**, **TypeScript** and **SCSS**, the platform offers a reactive and intuitive interface for graphical portfolio analysis, compound interest simulation and equity projections.
 
----
-
-## Overview and Features
+## Overview 
 
 The **Invex** platform was designed to serve investors and analysts who seek to simulate financial scenarios and visualize the distribution of their assets in real time.
 
@@ -15,24 +13,8 @@ The **Invex** platform was designed to serve investors and analysts who seek to 
 - **Asset Comparison:** Comparative table to evaluate returns between different types of investment (Fixed Income, Shares, FIIs, etc.).
 - **Modular Architecture:** Clear separation between visual layer (Components/Pages), states and actions (`composables`), and calculation engines (`utils`).
 
----
-
-## Technology Stack
-
-| Category | Technology | Description |
-| :--- | :--- | :--- |
-| **Web Framework** | [Nuxt 3](https://nuxt.com/) | Meta-framework for Vue 3 focused on performance, SSR and file-based routes. |
-| **UI Library** | [Vue 3](https://vuejs.org/) | Reactivity with the Composition API (`<script setup lang="ts">`). |
-| **Language** | [TypeScript](https://www.typescriptlang.org/) | End-to-end static typing to ensure data robustness and predictability. |
-| **Styling** | [SCSS (Sass)](https://sass-lang.com/) | CSS preprocessor with organized variables and style modularization. |
-| **Unit Tests** | [Vitest](https://vitest.dev/) | Fast, native test runner for Vite-based ecosystems. |
-
----
-
 - **Decoupling:** No financial calculation rules are executed directly within the visual components.
 - **Testability:** The calculation functions inside `utils/` are pure, making it easy to cover unit tests with Vitest.
-
----
 
 ## Main Modules and Features
 
@@ -51,8 +33,6 @@ Interactive interface of dynamic inputs to project the financial future:
 ### Asset Comparator (`/comparison`)
 
 Allows you to place two or more securities side by side to identify the best opportunity based on terms, liquidity and taxation.
-
----
 
 ## Composables and Business Logic
 
@@ -98,37 +78,35 @@ Located in `utils/`, these files contain pure math functions with no Vue/Nuxt de
 
 1. **Clone the repository and access the folder:**
    
-   ```bash
-   cd Invex
-   ```
+ ```powershell
+cd Invex
+ ```
 
 3. **Install dependencies:**
    
-   ```bash
-   npm install
-   ```
+```powershell
+npm install
+```
 
 5. **Start development server:**
    
-   ```bash
-   npm run dev
-   ```
+```powershell
+npm run dev
+```
    
-   The application will be accessible at `http://localhost:3000`.
+The application will be accessible at `http://localhost:3000`.
 
 7. **Generate the Build for Production:**
    
-   ```bash
-   npm run build
-   ```
+```powershell
+npm run build
+```
 
 9. **Run the Production Build:**
     
-   ```bash
-   npm run preview
-   ```
-
----
+```powershell
+npm run preview
+```
 
 ## Unit Tests
 
@@ -136,10 +114,14 @@ The project has **Vitest** configured for continuous validation of financial cal
 
 To run the automated tests:
 
-```bash
-# Run the test suite in watch mode
-npm run test
+Run the test suite in watch mode
 
-# Run the tests once (CI/CD)
+```powershell
+npm run test
+```
+
+Run the tests once (`CI/CD`)
+
+```powershell
 npm run test:run
 ```

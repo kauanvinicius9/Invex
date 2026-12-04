@@ -143,8 +143,4 @@ const formatCompactCurrency = (value: number) => {
       <InvestmentTable :result="{ initialValue: initialValue ?? 0, anualProfitability: anualProfitability ?? 0, years: years ?? 1, interestType: interestType ?? 'compound'}" />
     </section>
   </main>
-
-  <footer>
-    <Footer/>
-  </footer>
 </template>

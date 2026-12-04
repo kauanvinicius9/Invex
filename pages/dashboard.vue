@@ -55,7 +55,11 @@ const simulationTimeline = computed(() => {
       invested += pMonthly;
     }
 
-    data.push({ period: month, totalInvested: Number(invested.toFixed(2)), totalAccumulated: Number(amount.toFixed(2)) });
+    data.push({ 
+      period: month,
+      totalInvested: Number(invested.toFixed(2)),
+      totalAccumulated: Number(amount.toFixed(2)) 
+    });
   }
 
   return data;
@@ -103,8 +107,10 @@ const exportToExcel = async () => {
   timelineSheet.getRow(1).fill = { type: "pattern", pattern: "solid", fgColor: { argb: "1E3A8A"} };
 
   simulationTimeline.value.forEach((item) => {
-    const row = timelineSheet.addRow({ period: item.period, totalInvested: item.totalInvested, totalAccumulated: 
-                                                                        item.totalAccumulated, interest: Number((item.totalAccumulated - item.totalInvested).toFixed(2)) });
+    const row = timelineSheet.addRow({ 
+      period: item.period, totalInvested: item.totalInvested, totalAccumulated: 
+      item.totalAccumulated, interest: Number((item.totalAccumulated - item.totalInvested).toFixed(2)) 
+    });
 
     row.getCell(2).numFmt = "R$ #,##0.00";
     row.getCell(3).numFmt = "R$ #,##0.00";
@@ -133,9 +139,7 @@ const exportToExcel = async () => {
       </div>
 
       <div class="dashboard__actions">
-        <button @click="exportToExcel" class="dashboard__export-btn" title="Exportar dados para Excel .xlsx" :disabled="!simulationTimeline.length">
-          Exportar dados
-        </button>
+        <button @click="exportToExcel" class="dashboard__export-btn" title="Exportar dados para Excel .xlsx" :disabled="!simulationTimeline.length">Exportar dados</button>
         <NuxtLink to="/simulator" class="dashboard__back">Nova simulação</NuxtLink>
       </div>
     </header>
@@ -249,8 +253,4 @@ const exportToExcel = async () => {
       </div>
     </section>
   </main>
-
-  <footer>
-    <Footer />
-  </footer>
 </template>

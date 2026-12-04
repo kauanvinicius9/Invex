@@ -29,9 +29,7 @@ const rows = computed(() => {
     <div class="investment-table__header">
       <div>
         <h2>Projeção do investimento</h2>
-        <p>
-          Veja como o seu patrimônio pode evoluir ao longo dos anos
-        </p>
+        <p>Veja como o seu patrimônio pode evoluir ao longo dos anos</p>
       </div>
     </div>
 
@@ -47,17 +45,9 @@ const rows = computed(() => {
 
         <tbody>
           <tr v-for="row in rows" :key="row.year" :class="{ 'is-final': row.year === props.result.years }">
-            <td>
-              {{ row.year === 0 ? "Inicial" : `${row.year}º ano` }}
-            </td>
-            
-            <td>
-              {{ formatCurrency(row.value) }}
-            </td>
-            
-            <td>
-              {{ formatCurrency(row.profit) }}
-            </td>
+            <td>{{ row.year === 0 ? "Inicial" : `${row.year}º ano` }}</td>
+            <td>{{ formatCurrency(row.value) }}</td>
+            <td>{{ formatCurrency(row.profit) }}</td>
           </tr>
         </tbody>
       </table>

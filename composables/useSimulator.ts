@@ -21,8 +21,10 @@ export function useSimulator() {
       return null;
     }
 
-    return { initialValue: initialValue.value, monthlyValue: monthlyValue.value ?? 0, anualProfitability: 
-                  anualProfitability.value, years: years.value, interestType: interestType.value };
+    return { 
+      initialValue: initialValue.value, monthlyValue: monthlyValue.value ?? 0, anualProfitability: 
+      anualProfitability.value, years: years.value, interestType: interestType.value 
+    };
   });
 
   const result = computed(() => {
