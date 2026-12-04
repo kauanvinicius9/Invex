@@ -34,7 +34,15 @@ const chartData = computed(() => {
 
     const datasets = props.results.map((res, index) => {
       const color = colors[index % colors.length];
-      return { label: res.input.name, data: res.timeline.map((t) => t.totalAccumulated), borderColor: color.border, backgroundColor: color.bg, fill: false, tension: 0.3, pointRadius: 2 };
+      return { 
+        label: res.input.name,
+        data: res.timeline.map((t) => t.totalAccumulated),
+        borderColor: color.border,
+        backgroundColor: color.bg,
+        fill: false,
+        tension: 0.3,
+        pointRadius: 2
+      };
     });
 
     return { labels, datasets };
