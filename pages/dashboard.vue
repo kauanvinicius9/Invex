@@ -6,7 +6,11 @@ import ComparisonTable from "~/components/comparison/ComparisonTable.vue";
 import { computed } from "vue";
 
 const { initialValue, monthlyValue, anualProfitability, years, interestType, finalValue, profit } = useSimulator();
-const { comparisonSummary, removeScenario, duplicateScenario } = useComparison();
+const { comparisonSummary, removeScenario, updateScenario } = useComparison();
+
+const totalInvested = computed(() => {
+  return (initialValue.value ?? 0) + (monthlyValue?.value ?? 0) * (years.value ?? 0) * 12;
+})
 
 // Formatação em real
 const formatCurrency = (value: number) => {
@@ -35,21 +39,23 @@ const simulationTimeline = computed(() => {
   const anualFee = anualProfitability.value ?? 0;
   const totalYears = years.value ?? 0;
 
-  if (p === 0 || totalYears === 0) return [];
+  if ((p === 0 && pMonthly === 0) || totalYears === 0) return [];
 
   const monthlyFee = Math.pow(1 + anualFee / 100, 1 / 12) - 1;
   const totalMonth = totalYears * 12;
 
   let amount = p;
   let invested = p;
+  let totalInterest = 0;
+  const monthlySimpleRate = (anualFee / 100) / 12;
 
   const data = [];
 
   for (let month = 1; month <= totalMonth; month++) {
     if (interestType.value === "simple") {
       invested += pMonthly;
-      amount = p + (p * (anualFee / 100) * (month / 12)) + (invested - p);
-
+      totalInterest += invested * monthlySimpleRate;
+      amount = invested + totalInterest;
     } else {
       amount = (amount + pMonthly) * (1 + monthlyFee);
       invested += pMonthly;
@@ -70,7 +76,7 @@ const exportToExcel = async () => {
   if (!simulationTimeline.value.length) return;
 
   const { default: ExcelJS } = await import("exceljs");
-  const workbook = new ExcelJS. Workbook();
+  const workbook = new ExcelJS.Workbook();
 
   const summarySheet = workbook.addWorksheet("Resumo");
   summarySheet.columns = [
@@ -122,7 +128,7 @@ const exportToExcel = async () => {
   const link = document.createElement("a");
 
   link.href = URL.createObjectURL(blob);
-  link.download = `Invex_Simulacao_${new Date().toISOString().slice(0, 10)}.xlsx`;
+  link.download = `invex_simulacao_${new Date().toISOString().slice(0, 10)}.xlsx`;
   link.click();
 
   setTimeout(() =>URL.revokeObjectURL(link.href), 100);
@@ -147,30 +153,22 @@ const exportToExcel = async () => {
     <section class="dashboard__cards">
       <div class="card">
         <span class="card__label">Investimento inicial</span>
-        <strong class="card__value" :title="formatCurrency(initialValue ?? 0)">
-          {{ formatCompactCurrency(initialValue ?? 0) }}
-        </strong>
+        <strong class="card__value" :title="formatCurrency(initialValue ?? 0)">{{ formatCompactCurrency(initialValue ?? 0) }}</strong>
       </div>
 
       <div class="card">
         <span class="card__label">Rentabilidade anual</span>
-        <strong class="card__value">
-          {{ anualProfitability ?? 0  }}%
-        </strong>
+        <strong class="card__value">{{ anualProfitability ?? 0  }}%</strong>
       </div>
 
       <div class="card">
         <span class="card__label">Rendimento</span>
-        <strong class="card__value card__value--profit" :title="formatCurrency(profit)">
-          {{ formatCompactCurrency(profit) }}
-        </strong>
+        <strong class="card__value card__value--profit" :title="formatCurrency(profit)">{{ formatCompactCurrency(profit ?? 0) }}</strong>
       </div>
 
       <div class="card card--highlight">
         <span class="card__label">Patrimônio final</span>
-        <strong class="card__value" :title="formatCurrency(finalValue)">
-          {{ formatCompactCurrency(finalValue) }}
-        </strong>
+        <strong class="card__value" :title="formatCurrency(finalValue)">{{ formatCompactCurrency(finalValue ?? 0) }}</strong>
       </div>
     </section>
 
@@ -186,6 +184,7 @@ const exportToExcel = async () => {
         <div class="panel__chart">
           <GrowthChart :timeline-data="simulationTimeline" />
         </div>
+      </div>
 
       <div class="panel">
         <div class="panel__header">
@@ -193,10 +192,9 @@ const exportToExcel = async () => {
             <h2>Composição do Patrimônio</h2>
             <p>Investido vs. Rendimento</p>
           </div>
+        </div>
 
-        </div>
-        <DistributionChart :total-invested="(initialValue ?? 0) + ((monthlyValue ?? 0) * (years ?? 0) * 12)"/>
-        </div>
+        <DistributionChart :total-invested="totalInvested" :profit="profit ?? 0"/>
       </div>
 
       <div class="panel">
@@ -215,9 +213,7 @@ const exportToExcel = async () => {
 
           <div class="summary__item">
             <span>Valor investido</span>
-            <strong :title="formatCurrency(initialValue ?? 0)">
-              {{ formatCompactCurrency(initialValue ?? 0) }}
-            </strong>
+            <strong :title="formatCurrency(initialValue ?? 0)">{{ formatCompactCurrency(totalInvested)}}</strong>
           </div>
 
           <div class="summary__item">
@@ -232,9 +228,7 @@ const exportToExcel = async () => {
 
           <div class="summary__item summary__item--highlight">
             <span>Valor estimado</span>
-            <strong :title="formatCurrency(finalValue)">
-              {{ formatCompactCurrency(finalValue) }}
-            </strong>
+            <strong :title="formatCurrency(finalValue)">{{ formatCompactCurrency(finalValue ?? 0) }}</strong>
           </div>
         </div>
       </div>
@@ -249,7 +243,7 @@ const exportToExcel = async () => {
           </div>
         </div>
 
-        <ComparisonTable :summary="comparisonSummary" @remove="removeScenario" @duplicate="duplicateScenario"/>
+        <ComparisonTable :summary="comparisonSummary" @remove="removeScenario" @update="updateScenario"/>
       </div>
     </section>
   </main>

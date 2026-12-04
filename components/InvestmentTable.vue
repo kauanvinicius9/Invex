@@ -7,21 +7,26 @@ const props = defineProps<{
   result: InvestmentResult
 }>()
 
-const formatCurrency = (value: number) => {
+const formatCurrency = (value: number | null | undefined) => {
+  const safeValue = value === null || value == undefined || Number.isNaN(value) ? 0 : value;
+
   return new Intl.NumberFormat("pt-BR", {
     style: "currency",
     currency: "BRL"
-  }).format(value)
+  }).format(safeValue)
 }
 
 const rows = computed(() => {
   if (!props.result) return []
 
-  return Array.from({ length: props.result.years + 1}, (_, year) => {
-    const value = props.result.initialValue * Math.pow(1 + props.result.anualProfitability / 100, year)
-    return { year, value, profit: value - props.result.initialValue}
-  })
-})
+  const { initialValue, anualProfitability, years, interestType } = props.result;
+  const rate = anualProfitability / 100;
+
+  return Array.from({ length: years + 1}, (_, year) => {
+    const value = interestType === "simple" ? initialValue * (1 + rate * year) : initialValue * Math.pow(1 + rate, year)
+    return { year, value, profit: value - initialValue }
+  });
+});
 </script>
 
 <template>
@@ -46,8 +51,8 @@ const rows = computed(() => {
         <tbody>
           <tr v-for="row in rows" :key="row.year" :class="{ 'is-final': row.year === props.result.years }">
             <td>{{ row.year === 0 ? "Inicial" : `${row.year}º ano` }}</td>
-            <td>{{ formatCurrency(row.value) }}</td>
-            <td>{{ formatCurrency(row.profit) }}</td>
+            <td>{{ formatCurrency(row.value)}}</td>
+            <td>{{ formatCurrency(row.profit)}}</td>
           </tr>
         </tbody>
       </table>

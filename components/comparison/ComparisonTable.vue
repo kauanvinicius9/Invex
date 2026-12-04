@@ -8,7 +8,7 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
-    duplicate: [íd: string];
+    update: [id: string];
     remove: [id: string];
 }>();
 
@@ -60,7 +60,7 @@ const formatCurrency = (val: number | null  | undefined) => {
 
             <td class="table__cell">
               <div class="table__actions">
-                <button title="Duplicar" @click="emit('duplicate', res.input.id)" class="btn-icon">Atualizar</button>
+                <button title="Atualizar" @click="emit('update', res.input.id)" class="btn-icon">Atualizar</button>
                 <button title="Excluir" @click="emit('remove', res.input.id)" class="btn-icon btn-icon--danger">Deletar</button>
               </div>
             </td>

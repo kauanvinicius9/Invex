@@ -64,6 +64,7 @@ const formatCompactCurrency = (value: number) => {
             <label for="initialValue">Valor inicial (Máx. 10.000,00)</label>
             <div class="input-wrapper">
               <span>R$</span>
+              
               <input id="initialValue" type="number" min="0" max="10000" v-model.number="initialValue"
                 @input="initialValue = initialValue === null ? null : Math.floor(Math.min(10000, Math.max(0, initialValue)))" />
             </div>
@@ -72,6 +73,7 @@ const formatCompactCurrency = (value: number) => {
           <div class="form__group">
             <label for="anualProfitability">Rentabilidade anual (Máx. 100)</label>
             <div class="input-wrapper">
+
               <input id="anualProfitability" type="number" min="0" max="100" v-model.number="anualProfitability" step="0.1"
                 @input="anualProfitability = anualProfitability === null ? null : (Math.min(100, Math.max(0, anualProfitability)))"/>
               <span>%</span>
@@ -98,31 +100,23 @@ const formatCompactCurrency = (value: number) => {
         <div class="result">
           <div class="result__main">
             <span>Patrimônio final</span>
-            <strong :title="formatCurrency(finalValue)">
-              {{ formatCompactCurrency(finalValue) }}
-            </strong>
+            <strong :title="formatCurrency(finalValue)">{{ formatCompactCurrency(finalValue) }}</strong>
           </div>
 
           <div class="result__details">
             <div>
               <span>Valor investido</span>
-              <strong :title="formatCurrency(initialValue ?? 0)">
-                {{ formatCompactCurrency(initialValue ?? 0) }}
-              </strong>
-            </div>
-
-            <div class="result__details">
-              <div>
-                <span>Tipo de juros</span>
-                <strong>{{  interestType === "simple" ? "Juros Simples" : "Juros Compostos" }}</strong>
-              </div>
+              <strong :title="formatCurrency(initialValue ?? 0)">{{ formatCompactCurrency(initialValue ?? 0) }}</strong>
             </div>
 
             <div>
+              <span>Tipo de juros</span>
+              <strong>{{  interestType === "simple" ? "Juros Simples" : "Juros Compostos" }}</strong>
+             </div>
+
+            <div>
               <span>Rendimento</span>
-              <strong :title="formatCurrency(profit)">
-                {{ formatCompactCurrency(profit) }}
-              </strong>
+              <strong :title="formatCurrency(profit)">{{ formatCompactCurrency(profit) }}</strong>
             </div>
 
             <div>

@@ -97,7 +97,6 @@
 
     &__comparison {
         margin-top: 20px;
-        margin: 20px auto 0;
         width: 100%;
         min-width: 0;
     }
@@ -112,14 +111,6 @@
     gap: 10px;
     min-width: 0;
 
-    &__label {
-        font-size: 14px;
-        color: #8c8c8c;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
-
     &__value {
         font-size: clamp(18px, 2.2vw, 25px);
         font-weight: 700;
@@ -127,10 +118,18 @@
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
+
+        &__profit {
+            color: #099e09;
+        }
     }
 
-    &__profit {
-        color: #099e09;
+    &__label {
+        font-size: 14px;
+        color: #8c8c8c;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 
     &--highlight {
